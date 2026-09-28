@@ -35,8 +35,9 @@ marketmarkup=60:radio::1:
 marketparser=61:callback:cot_get_parsers():none:
 marketcount_admin=70:radio::0:
 marketautovalidate=71:radio::1:
-market_select2_custom_css=72:radio::1:
-market_select2_custom_js=73:radio::1:
+market_tree_custom_css=80:radio::1:marketTreeStyles.css
+market_select2_custom_css=82:radio::1:
+market_select2_custom_js=83:radio::1:
 [END_COT_EXT_CONFIG]
 
 [BEGIN_COT_EXT_CONFIG_STRUCTURE]

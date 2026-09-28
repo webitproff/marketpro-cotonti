@@ -110,7 +110,7 @@
 <hr class="mt-0">
 <!-- ENDIF -->
 
-<div id="market-tree-list-desktop" class="market-tree" data-tree="desktop">
+<div<!-- IF {LEVEL} == 0 --> id="market-tree-list"<!-- ENDIF --> class="market-tree" data-tree="desktop">
 	<div class="list-group list-group-flush">
 		<!-- BEGIN: CATS -->
 		<div class="list-group-item py-2" data-level="{ROW_LEVEL}" data-id="{ROW_ID}">

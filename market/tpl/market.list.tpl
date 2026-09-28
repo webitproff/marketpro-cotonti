@@ -173,7 +173,7 @@
 	<div class="row px-0">
 		<div class="col-12 col-lg-4 col-xl-3">
 			<!-- IF {PHP|function_exists('cot_build_structure_market_tree')} AND {PHP|cot_auth('market', 'any', 'R')} -->
-			<div class="card mb-4"> 
+			<div class="card mb-4 p-3"> 
 				{PHP|cot_build_structure_market_tree('', '', 0, 'list')}
 			</div>
 			<!-- ENDIF -->

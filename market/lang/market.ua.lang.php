@@ -116,6 +116,9 @@ $L['cfg_marketcount_admin_hint'] = 'Включити відвідування а
 $L['cfg_marketautovalidate'] = 'Автоматичне затвердження товарів';
 $L['cfg_marketautovalidate_hint'] = 'Автоматично затверджувати публікацію товарів, створених користувачем з правом адміністрування розділу';
 
+$L['cfg_market_tree_custom_css'] = 'Підключати стилі дерева категорій з модуля Market';
+$L['cfg_market_tree_custom_css_hint'] = 'Підключає файл <strong>modules/market/css/marketTreeStyles.css</strong>, у якому лежать первинні стилі для показу категорій зі структури модуля в різних локаціях. Для кастомізації рекомендується стилі скопіювати та перенести у файл стилів вашої теми, а цю опцію вимкнути.';
+
 $L['cfg_market_select2_custom_css'] = 'Підключати користувацькі стилі Select2 з модуля Market';
 $L['cfg_market_select2_custom_css_hint'] = 'Підключає файл <strong>modules/market/css/marketSelect2CustomStyles.css</strong>, у якому містяться стилі для кастомізації бібліотеки Select2, через яку виводимо категорії в різних локаціях. Рекомендується перенести стилі до файлу стилів теми та вимкнути цю опцію.';
 

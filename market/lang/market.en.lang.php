@@ -116,6 +116,9 @@ $L['cfg_marketcount_admin_hint'] = 'Include administrator visits in site traffic
 $L['cfg_marketautovalidate'] = 'Automatic item validation';
 $L['cfg_marketautovalidate_hint'] = 'Automatically approve publication of items created by a user with section administration rights';
 
+$L['cfg_market_tree_custom_css'] = 'Include category tree styles from the Market module';
+$L['cfg_market_tree_custom_css_hint'] = 'Includes the file <strong>modules/market/css/marketTreeStyles.css</strong>, which contains the base styles for displaying categories from the module structure in various locations. For customization, it is recommended to copy the styles and move them into your theme\'s stylesheet, then disable this option.';
+
 $L['cfg_market_select2_custom_css'] = 'Enable custom Select2 styles from the Market module';
 $L['cfg_market_select2_custom_css_hint'] = 'Includes the file <strong>modules/market/css/marketSelect2CustomStyles.css</strong>, which contains styles for customizing the Select2 library used to output categories in various locations. It is recommended to move the styles to your theme stylesheet and disable this option.';
 
