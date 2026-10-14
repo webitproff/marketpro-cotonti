@@ -371,7 +371,22 @@ $ritem = [
     'fieldmrkt_costdflt'  => 0.00,
     // Цена в USD (0.00)
     'fieldmrkt_cost_usd'  => 0.00,
+    'fieldmrkt_parser'    => Cot::$cfg['market']['marketparser'],
 ];
+
+// rparser из URL — PHP узнаёт парсер до загрузки footer.php
+// импортируем для market.add.parser.js в шаблоне, если {PHP|cot_plugin_active('parsedown')} 
+$rparser = cot_import('rparser', 'G', 'ALP');
+if (!empty($rparser) && in_array($rparser, $parser_list, true)) {
+    $ritem['fieldmrkt_parser'] = $rparser;
+}
+
+$formParser = !empty($ritem['fieldmrkt_parser'])
+    ? $ritem['fieldmrkt_parser']
+    : Cot::$cfg['market']['marketparser'];
+
+Cot::$sys['parser'] = $formParser;
+
 
 /* =====================================================================
  * ПОДДЕРЖКА КЛОНИРОВАНИЯ ТОВАРА
@@ -585,6 +600,10 @@ foreach (cot_getextplugins('market.add.main') as $pl) {
 
 // Создаём объект шаблона на основе загруженного файла (после хука market.add.main)
 $t = new XTemplate($extTplFile);
+
+
+
+
 // Добавление товара
 $itemadd_array = [
     // Заголовки и хлебные крошки
@@ -610,8 +629,25 @@ $itemadd_array = [
     'MARKETADD_FORM_DESCRIPTION' => cot_textarea('ritemmarketdesc', $ritem['fieldmrkt_desc'], 2, 64, ['maxlength' => '255']),
 
     // Контент
-    'MARKETADD_FORM_TEXT' => cot_textarea('ritemmarkettext', $ritem['fieldmrkt_text'], 24, 120, '', 'input_textarea_editor'),
-    'MARKETADD_FORM_PARSER' => cot_selectbox(Cot::$cfg['market']['marketparser'], 'ritemmarketparser', $parser_list, $parser_list, false),
+    // 'MARKETADD_FORM_TEXT' => cot_textarea('ritemmarkettext', $ritem['fieldmrkt_text'], 24, 120, '', 'input_textarea_editor'),
+    // 'MARKETADD_FORM_PARSER' => cot_selectbox(Cot::$cfg['market']['marketparser'], 'ritemmarketparser', $parser_list, $parser_list, false),
+	
+	'MARKETADD_FORM_TEXT' => cot_textarea(
+		'ritemmarkettext',
+		$ritem['fieldmrkt_text'],
+		24,
+		120,
+		'',
+		$formParser === 'parsedown' ? 'input_textarea' : 'input_textarea_editor'
+	),
+
+	'MARKETADD_FORM_PARSER' => cot_selectbox(
+		$formParser,
+		'ritemmarketparser',
+		$parser_list,
+		$parser_list,
+		false
+	),
 
     // Цены
     'MARKETADD_FORM_COSTDFLT' => cot_inputbox('text', 'ritemmarketcostdflt', $ritem['fieldmrkt_costdflt'], 'size="10"'),

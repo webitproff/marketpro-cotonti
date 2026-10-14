@@ -167,18 +167,8 @@ list(Cot::$usr['auth_read'], Cot::$usr['auth_write'], Cot::$usr['isadmin']) = co
  * Определяем парсер текста товара из POST или из конфигурации.
  * ===================================================================== */
 
-// Устанавливаем парсер по умолчанию, если он пустой
-if (empty($item['fieldmrkt_parser'])) {
-    // Берём значение из конфигурации модуля, а если его нет, то 'html'
-    $item['fieldmrkt_parser'] = $cfg['market']['marketparser'] ?: 'html';
-}
-
 // Получаем список всех доступных парсеров
-// переменная в текущей версии документа не используется, но была проблема, не вспомню сейчас, но точно не просто так.
 $parser_list = cot_get_parsers();
-
-// Устанавливаем текущий парсер из данных товара
-Cot::$sys['marketparser'] = $row_item['fieldmrkt_parser'];
 
 /* =====================================================================
  * ОБРАБОТКА ДЕЙСТВИЯ 'update'
@@ -350,6 +340,21 @@ $item['fieldmrkt_metadesc'] = $item['fieldmrkt_metadesc'] ?? '';
 
 // Получаем статус товара в текстовом виде ('published', 'draft', 'pending')
 $item['fieldmrkt_status'] = cot_market_status($item['fieldmrkt_state']);
+
+// импортируем для market.edit.parser.js в шаблоне, если {PHP|cot_plugin_active('parsedown')} 
+$rparser = cot_import('rparser', 'G', 'ALP');
+if (!empty($rparser) && in_array($rparser, $parser_list, true)) {
+    $item['fieldmrkt_parser'] = $rparser;
+}
+
+// Парсер формы из данных товара (или из конфига, если у товара пусто)
+$formParser = !empty($item['fieldmrkt_parser'])
+    ? $item['fieldmrkt_parser']
+    : Cot::$cfg['market']['marketparser'];
+
+// Сообщаем Cotonti, какой парсер использовать для загрузки редактора в footer.php
+Cot::$sys['parser'] = $formParser;
+Cot::$sys['marketparser'] = $formParser;
 
 /* =====================================================================
  * ПОЛУЧЕНИЕ ДАННЫХ ВЛАДЕЛЬЦА
@@ -539,8 +544,25 @@ $itemedit_array = [
     'MARKETEDIT_FORM_UPDATED' => cot_date('datetime_full', $item['fieldmrkt_updated']) . ' ' . Cot::$usr['timetext'],
 
     // Контент: текст с редактором и выбор парсера
-    'MARKETEDIT_FORM_TEXT' => cot_textarea('ritemmarkettext', $item['fieldmrkt_text'], 24, 120, '', 'input_textarea_editor'),
-    'MARKETEDIT_FORM_PARSER' => cot_selectbox($item['fieldmrkt_parser'], 'ritemmarketparser', cot_get_parsers(), cot_get_parsers(), false),
+    // 'MARKETEDIT_FORM_TEXT' => cot_textarea('ritemmarkettext', $item['fieldmrkt_text'], 24, 120, '', 'input_textarea_editor'),
+    // 'MARKETEDIT_FORM_PARSER' => cot_selectbox($item['fieldmrkt_parser'], 'ritemmarketparser', cot_get_parsers(), cot_get_parsers(), false),
+	
+    // Контент: текст с редактором и выбор парсера
+    'MARKETEDIT_FORM_TEXT' => cot_textarea(
+        'ritemmarkettext',
+        $item['fieldmrkt_text'],
+        24,
+        120,
+        '',
+        $formParser === 'parsedown' ? 'input_textarea' : 'input_textarea_editor'
+    ),
+    'MARKETEDIT_FORM_PARSER' => cot_selectbox(
+        $formParser,
+        'ritemmarketparser',
+        $parser_list,
+        $parser_list,
+        false
+    ),
 
     // Цены
     'MARKETEDIT_FORM_COSTDFLT' => cot_inputbox('text', 'ritemmarketcostdflt', $item['fieldmrkt_costdflt'], 'size="10"'),
@@ -644,6 +666,7 @@ $t->assign('TPL_PATH', $tpl_Path);
  * ВЫВОД НАКОПЛЕННЫХ СООБЩЕНИЙ
  * ===================================================================== */
 cot_display_messages($t);
+
 
 /* === Hook === */
 // Хук перед финальным парсингом шаблона

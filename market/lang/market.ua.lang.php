@@ -349,6 +349,8 @@ $L['market_all_items'] = 'Усі товари';
 $L['market_all_items_desc'] = 'Усі доступні товари магазину';
 $L['market_contentAuthor'] = 'Товар розмістив';
 $L['market_seller'] = 'Продавець товару';
+$L['market_seller_profile_page'] = 'Публічний профіль';
+$L['market_seller_profile_page_hint'] = 'Відкрити публічну сторінку користувача, який є продавцем цього товару або постачальником послуги';
 $L['market_catalog'] = 'Каталог';
 $L['market_price'] = 'Ціна';
 $L['market_price_international'] = 'Ціна в міжнародній валюті (для конвертації)';
@@ -399,7 +401,8 @@ $L['market_search_in_title']              = 'Шукати лише в назва
 $L['market_search_in_title_and_descr']    = 'Шукати в назвах та описі';
 $L['market_search_in_pcod']               = 'Шукати за кодом товару';
 
-
+$L['market_searchResetFilter'] = 'Reset filter';
+$L['market_searchStartSearch'] = 'Start search';
 // ========================
 // MAKET.MAIN | КАРТКА ТОВАРУ
 // ========================
@@ -429,6 +432,7 @@ $L['market_vendors_goto_showcase'] = 'Вітрина';
 $L['market_vendors_profile'] = 'Профіль';
 $L['market_vendors_empty'] = 'Продавців поки не знайдено';
 $L['market_vendor_page_title'] = 'Вітрина продавця %s';
+$L['market_vendor_page_title_h1'] = 'вітрина продавця на сайті';
 $L['market_vendor_products'] = 'Товарів';
 $L['market_vendor_categories'] = 'Категорій';
 $L['market_vendor_registered'] = 'Дата реєстрації';

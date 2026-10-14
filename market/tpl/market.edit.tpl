@@ -152,7 +152,7 @@
 	* Support:             https://abuyfile.com/ru/forums/cotonti/custom/marketpro
 	* API Extrafields:     https://github.com/Cotonti/Cotonti/blob/master/system/extrafields.php
 	*
-	* Date: Sep 23, 2026
+	* Updated: 09 Oct 2026 
 	*
 	* @package market
 	* @version 5.7.9
@@ -825,6 +825,10 @@
 		{TPL_PATH}
 	</div>
 </div>
+<!-- ENDIF -->
+
+<!-- IF {PHP|cot_plugin_active('parsedown')} -->
+<script src="{PHP.cfg.modules_dir}/market/js/market.edit.parser.js"></script>
 <!-- ENDIF -->
 
 <!-- END: MAIN -->

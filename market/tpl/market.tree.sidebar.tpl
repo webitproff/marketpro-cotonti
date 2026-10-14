@@ -137,12 +137,15 @@
 				</div>
 
 				<!-- IF {ROW_SUBCAT} -->
-				<a class="my-0 toggle-subcats"
+				<button class="my-0 toggle-subcats btn btn-link p-0 border-0 bg-transparent"
 						type="button"
 						data-bs-toggle="collapse"
-						data-bs-target="#sub-{ROW_LEVEL}-{ROW_JJ}-{ROW_ID}">
-					<i class="fa-solid fa-chevron-left"></i>
-				</a>
+						data-bs-target="#sub-{ROW_LEVEL}-{ROW_JJ}-{ROW_ID}"
+						aria-expanded="false"
+						aria-controls="sub-{ROW_LEVEL}-{ROW_JJ}-{ROW_ID}"
+						aria-label="{ROW_TITLE}">
+					<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+				</button>
 				<!-- ENDIF -->
 			</div>
 
@@ -159,3 +162,22 @@
 	</div>
 </div>
 <!-- END: MAIN -->
+				<!-- IF {ROW_SUBCAT} -->
+				<a class="my-0 toggle-subcats"
+						type="button"
+						data-bs-toggle="collapse"
+						data-bs-target="#sub-{ROW_LEVEL}-{ROW_JJ}-{ROW_ID}">
+					<i class="fa-solid fa-chevron-left"></i>
+				</a>
+				<!-- ENDIF -->
+				<!-- IF {ROW_SUBCAT} -->
+				<button class="my-0 toggle-subcats btn btn-link p-0 border-0 bg-transparent"
+						type="button"
+						data-bs-toggle="collapse"
+						data-bs-target="#sub-{ROW_LEVEL}-{ROW_JJ}-{ROW_ID}"
+						aria-expanded="false"
+						aria-controls="sub-{ROW_LEVEL}-{ROW_JJ}-{ROW_ID}"
+						aria-label="{ROW_TITLE}">
+					<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+				</button>
+				<!-- ENDIF -->

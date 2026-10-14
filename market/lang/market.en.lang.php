@@ -347,6 +347,8 @@ $L['market_all_items'] = 'All items';
 $L['market_all_items_desc'] = 'All available store items';
 $L['market_contentAuthor'] = 'Item posted by';
 $L['market_seller'] = 'Item seller';
+$L['market_seller_profile_page'] = 'Public profile';
+$L['market_seller_profile_page_hint'] = 'Open the public page of the user who is the seller of this product or the provider of the service';
 $L['market_catalog'] = 'Catalog';
 $L['market_price'] = 'Price';
 $L['market_price_international'] = 'Price in international currency (for conversion)';
@@ -397,6 +399,9 @@ $L['market_search_in_title']              = 'Search only in titles';
 $L['market_search_in_title_and_descr']    = 'Search in titles and description';
 $L['market_search_in_pcod']               = 'Search by item code';
 
+$L['market_searchResetFilter'] = 'Reset filter';
+$L['market_searchStartSearch'] = 'Start search';
+
 
 // ========================
 // MARKET.MAIN | ITEM CARD
@@ -427,6 +432,7 @@ $L['market_vendors_goto_showcase'] = 'Showcase';
 $L['market_vendors_profile'] = 'Profile';
 $L['market_vendors_empty'] = 'No sellers found yet';
 $L['market_vendor_page_title'] = 'Seller showcase %s';
+$L['market_vendor_page_title_h1'] = 'Seller Showcase on the site';
 $L['market_vendor_products'] = 'Items';
 $L['market_vendor_categories'] = 'Categories';
 $L['market_vendor_registered'] = 'Registration date';

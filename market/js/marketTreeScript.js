@@ -1,14 +1,10 @@
 /**
- * market tree: active category + раскрытие родителей
- * ориентируется НЕ на href, а на параметр ?c= и data-id
- */
-///modules/market/js/marketTreeScript.js
-/**
  * market tree: active category + раскрытие родителей + память открытых.
  * Работает с НЕСКОЛЬКИМИ деревьями на странице (сайдбар темы + список товаров).
  * Ориентируется на ?c= и data-id, а не на href.
  * Раскрытые категории хранятся в localStorage (ключ market-tree-open).
  */
+///modules/market/js/marketTreeScript.js
 (function () {
   // Защита от повторного подключения скрипта на одной странице
   if (window.__marketTreeScriptLoadedlist) return;
@@ -21,10 +17,8 @@
   // Прочитать массив раскрытых категорий из localStorage
   function readOpen() {
     try {
-      // Парсим JSON; если пусто — пустой массив
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     } catch (e) {
-      // Битый JSON — возвращаем пустой массив
       return [];
     }
   }
@@ -42,41 +36,40 @@
     // Если деревьев нет — выходим
     if (!containers.length) return;
 
-    // Текущая категория из URL (?c=...) — для не-ЧПУ режима
-    var currentCat = new URLSearchParams(window.location.search).get('c');
+    // Кандидаты на код категории из параметра c текущего URL.
+    // Параметр может содержать:
+    //   • простой код: "news"
+    //   • вложенный путь через точку: "cotonti.authorial-plugins"
+    // Разбиваем по точке и по слэшу — берём список в обратном порядке,
+    // чтобы первым проверить самую глубокую категорию.
+    // На странице товара (?e=market&c=cat&id=... или &al=alias) c —
+    // это как раз код категории-родителя, поэтому алиас товара не мешает.
+    var currentCatCandidates = (function () {
+      var raw = new URLSearchParams(window.location.search).get('c') || '';
+      if (raw === '') return [];
+      return raw.split(/[.\/]/).filter(function (s) { return s !== ''; }).reverse();
+    })();
 
     // Раскрыть один collapse-блок
     function showCollapse(container, collapseEl) {
-      // Если элемента нет — ничего не делаем
       if (!collapseEl) return;
 
       try {
-        // Если Bootstrap загружен — используем его API
         if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
           bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
         } else {
-          // Иначе — просто вешаем класс show
           collapseEl.classList.add('show');
         }
       } catch (e) {
-        // На любой ошибке — принудительно вешаем класс show
         collapseEl.classList.add('show');
       }
 
-      // Получаем id раскрываемого блока
       var id = collapseEl.id;
-
-      // Без id не сможем найти кнопку-шеврон — выходим
       if (!id) return;
 
-      // Находим кнопку, которая управляет этим блоком
       var btn = container.querySelector('[data-bs-target="#' + id + '"]');
-
-      // Если кнопки нет — выходим
       if (!btn) return;
 
-      // Помечаем кнопку как раскрытую.
-      // Поворот иконки — на стороне CSS (по aria-expanded).
       btn.setAttribute('aria-expanded', 'true');
     }
 
@@ -85,27 +78,31 @@
 
       // 1) Восстанавливаем ранее раскрытые категории из localStorage
       readOpen().forEach(function (catId) {
-        // Ищем элемент с нужным data-id
-        var item = container.querySelector('.list-group-item[data-id="' + CSS.escape(catId) + '"]');
-
-        // Если в этом дереве такого нет — пропускаем
+        // Ищем элемент с нужным data-id (без привязки к .list-group-item,
+        // чтобы работать и с .nav-item из market.tree.nav.tpl)
+        var item = container.querySelector('[data-id="' + CSS.escape(catId) + '"]');
         if (!item) return;
 
-        // Находим его родительский .collapse
         var collapse = item.closest('.collapse');
-
-        // Если есть — раскрываем
         if (collapse) showCollapse(container, collapse);
       });
 
-      // 2) Подсветка и раскрытие пути текущей категории (?c=)
+      // 2) Подсветка и раскрытие пути текущей категории.
+      //    Ищем самый глубокий кандидат из c, который есть в дереве.
+      var currentCat = '';
+      for (var i = 0; i < currentCatCandidates.length; i++) {
+        if (container.querySelector('[data-id="' + CSS.escape(currentCatCandidates[i]) + '"]')) {
+          currentCat = currentCatCandidates[i];
+          break;
+        }
+      }
+
       if (currentCat) {
-        // Ищем активный элемент по data-id
-        var activeItem = container.querySelector('.list-group-item[data-id="' + CSS.escape(currentCat) + '"]');
+        var activeItem = container.querySelector('[data-id="' + CSS.escape(currentCat) + '"]');
 
         if (activeItem) {
           // Подсвечиваем ссылку внутри активного элемента.
-          // Класс active — только он; стили (цвет, жирность) задаёт CSS темы:
+          // Класс active — только он; стили задаёт CSS темы:
           // .market-tree a.active { color: var(--accent); font-weight: 600 !important; }
           var activeLink = activeItem.querySelector('a[href]');
           if (activeLink) {
@@ -115,11 +112,8 @@
           // Поднимаемся вверх по дереву и раскрываем каждого предка
           var collapse = activeItem.closest('.collapse');
           while (collapse && container.contains(collapse)) {
-            // Раскрываем текущий уровень
             showCollapse(container, collapse);
-
-            // Ищем .list-group-item родителя и поднимаемся ещё выше
-            var parentItem = collapse.closest('.list-group-item');
+            var parentItem = collapse.closest('[data-id]');
             collapse = parentItem ? parentItem.closest('.collapse') : null;
           }
         }
@@ -127,54 +121,39 @@
 
       // 3) Синхронизация иконок + запись состояния в localStorage
       container.querySelectorAll('.toggle-subcats').forEach(function (btn) {
-        // Целевой селектор из data-bs-target
         var targetSel = btn.getAttribute('data-bs-target');
         if (!targetSel) return;
 
-        // Находим сам collapse-блок
         var collapseEl = container.querySelector(targetSel);
         if (!collapseEl) return;
 
-
-
-        // Функция синхронизации состояния кнопки и localStorage
         function sync() {
-          // Открыт ли сейчас collapse
           var shown = collapseEl.classList.contains('show');
 
-
-          // aria-expanded для доступности.
-          // Иконку поворачивает CSS по этому атрибуту.
           btn.setAttribute('aria-expanded', shown ? 'true' : 'false');
 
-          // Родительский .list-group-item — источник data-id
-          var item = collapseEl.closest('.list-group-item');
+          // Ближайший элемент с data-id — источник кода категории
+          var item = collapseEl.closest('[data-id]');
           if (!item) return;
 
-          // Код категории
           var catId = item.dataset.id;
           if (!catId) return;
 
-          // Текущий список раскрытых
           var arr = readOpen();
 
           if (shown) {
-            // Добавляем id, если ещё не в списке
             if (arr.indexOf(catId) === -1) {
               arr.push(catId);
               writeOpen(arr);
             }
           } else {
-            // Удаляем id из списка
             writeOpen(arr.filter(function (id) { return id !== catId; }));
           }
         }
 
-        // Слушаем события Bootstrap collapse
         collapseEl.addEventListener('shown.bs.collapse', sync);
         collapseEl.addEventListener('hidden.bs.collapse', sync);
 
-        // Первичный вызов для синхронизации текущего состояния
         sync();
       });
     });

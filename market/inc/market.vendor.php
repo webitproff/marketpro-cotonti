@@ -591,8 +591,9 @@ $t->assign([
     // Аватар продавца что бы не забыть. просто выводим {VENDOR_USER_AVATAR} в шаблоне
     // 'VENDOR_AVATAR' => cot_build_user($vendor_user_id, $vendor_user['user_name']),
 
-    // Описание продавца. то же самое, просто что бы не забыть. но лучше использовать плагин 'xtradbrowusers'
-    // 'VENDOR_DESCRIPTION' => $vendorDescription,
+    // Чистый URL витрины без параметров поиска/сортировки/категории.
+    // Используется для кнопки сброса формы поиска в market.vendor.tpl.
+    'VENDOR_MAIN_URL' => cot_url('market', ['m' => 'vendor', 'u' => $vendor_user['user_name']]),
 
     // Ссылка на витрину (текущая страница)
     'VENDOR_SHOWCASE_URL' => $list_url,

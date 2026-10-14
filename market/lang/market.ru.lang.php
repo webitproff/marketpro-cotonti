@@ -348,6 +348,8 @@ $L['market_all_items'] = 'Все товары';
 $L['market_all_items_desc'] = 'Все доступные товары магазина';
 $L['market_contentAuthor'] = 'Товар разместил';
 $L['market_seller'] = 'Продавец товара';
+$L['market_seller_profile_page'] = 'Публичный профиль';
+$L['market_seller_profile_page_hint'] = 'Открыть публичную страницу пользователя, который являтся продавцом этого товара или поставщиком услуги';
 $L['market_catalog'] = 'Каталог';
 $L['market_price'] = 'Цена';
 $L['market_price_international'] = 'Цена в международной валюте (для конвертации)';
@@ -399,6 +401,9 @@ $L['market_search_in_title_and_descr']    = 'Искать в названиях 
 $L['market_search_in_pcod']               = 'Искать по коду товара';
 
 
+$L['market_searchResetFilter'] = 'Сброс фильтра';
+$L['market_searchStartSearch'] = 'Начать поиск';
+
 // ========================
 // MAKET.MAIN | КАРТОЧКА ТОВАРА
 // ========================
@@ -428,6 +433,7 @@ $L['market_vendors_goto_showcase'] = 'Витрина';
 $L['market_vendors_profile'] = 'Профиль';
 $L['market_vendors_empty'] = 'Продавцы пока не найдены';
 $L['market_vendor_page_title'] = 'Витрина продавца %s';
+$L['market_vendor_page_title_h1'] = 'витрина продавца на сайте';
 $L['market_vendor_products'] = 'Товаров';
 $L['market_vendor_categories'] = 'Категорий';
 $L['market_vendor_registered'] = 'Дата регистрации';

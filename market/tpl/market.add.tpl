@@ -102,7 +102,7 @@
 	* Support:             https://abuyfile.com/ru/forums/cotonti/custom/marketpro
 	* API Extrafields:     https://github.com/Cotonti/Cotonti/blob/master/system/extrafields.php
 	*
-	* Date: Sep 23, 2026
+	* Updated: 09 Oct 2026 
 	*
 	* @package market
 	* @version 5.7.9
@@ -170,15 +170,15 @@
 						</div>
 						<hr>
 						<div class="col-12 mb-3">
-						<!-- IF {PHP.usr.maingrp} == 5 -->
-						<!-- IF {PHP|cot_plugin_active('aliasmarketpro')} -->
-						<div class="alert alert-info py-0 mb-0">
-							{PHP.L.Plugin} 
-							<a href="{PHP|cot_url('admin', 'm=extensions&a=details', '&pl=aliasmarketpro')}" target="_blank" class="text-decoration-none fw-semibold">{PHP.L.aliasmarketpro_title}
-							</a>
-						</div>
-						<!-- ENDIF -->
-						<!-- ENDIF -->
+							<!-- IF {PHP.usr.maingrp} == 5 -->
+							<!-- IF {PHP|cot_plugin_active('aliasmarketpro')} -->
+							<div class="alert alert-info py-0 mb-0">
+								{PHP.L.Plugin} 
+								<a href="{PHP|cot_url('admin', 'm=extensions&a=details', '&pl=aliasmarketpro')}" target="_blank" class="text-decoration-none fw-semibold">{PHP.L.aliasmarketpro_title}
+								</a>
+							</div>
+							<!-- ENDIF -->
+							<!-- ENDIF -->
 							<label for="marketAlias" class="form-label fw-semibold">{PHP.L.market_form_item_alias}</label>
 							<div class="input-group has-validation">{MARKETADD_FORM_ALIAS}</div>
 							<small class="form-text text-muted">{PHP.L.market_form_item_alias_hint}</small>
@@ -242,7 +242,7 @@
 								</div>
 							</div>
 						</div>
-
+						
 						<hr>
 						<div class="col-12 mb-3">
 							<label class="col-sm-3 col-form-label fw-semibold">{PHP.L.market_form_item_pcod}</label>
@@ -322,12 +322,12 @@
     // Работает на странице добавления товара (market&m=add).
     // Логика идентична той, что в market.edit.tpl.
     // ============================================================
-
+	
     // Самовызывающаяся функция (IIFE) — изолирует переменные
     // (RATE, upd) от глобальной области, чтобы не пересекаться
     // с другими скриптами на странице.
     (function () {
-
+		
         // --------------------------------------------------------
         // Курс пересчёта.
         // Значение: сколько единиц БАЗОВОЙ валюты содержится
@@ -338,33 +338,33 @@
         // тогда "|| 1" подставит fallback = 1.
         // --------------------------------------------------------
         var RATE = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
-
+		
         // --------------------------------------------------------
         // upd(el) — пересчёт и запись результата в <strong>.
         // Принимает элемент <input> с введённой суммой в
         // международной валюте.
         // --------------------------------------------------------
         function upd(el) {
-
+			
             // Элемент вывода пересчитанной суммы в БАЗОВОЙ валюте.
             // id="result_rate_value_to_fieldmrkt_costdflt" задан
             // в разметке формы выше (внутри блока цены).
             var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
-
+			
             // Если span не найден или переданный элемент пуст —
             // выходим без ошибок, чтобы не уронить остальные обработчики.
             if (!span || !el) return;
-
+			
             // Значение поля. Если строка пустая или не число —
             // parseFloat вернёт NaN, "|| 0" превратит его в 0.
             var v = parseFloat(el.value) || 0;
-
+			
             // Пересчёт: международная сумма × курс = базовая сумма.
             // toFixed(2) — округление до 2 знаков после запятой.
             // Результат записывается как текст в <strong>.
             span.textContent = (v * RATE).toFixed(2);
-        }
-
+		}
+		
         // --------------------------------------------------------
         // Обработчик события 'input' — срабатывает при каждом
         // изменении значения в поле (набор с клавиатуры, вставка).
@@ -379,8 +379,8 @@
         // --------------------------------------------------------
         document.addEventListener('input', function (e) {
             if (e.target && e.target.name === 'ritemmarketcostusd') upd(e.target);
-        }, true);
-
+		}, true);
+		
         // --------------------------------------------------------
         // Обработчик события 'change' — срабатывает при потере
         // фокуса, изменении значения стрелками вверх/вниз,
@@ -390,8 +390,8 @@
         // --------------------------------------------------------
         document.addEventListener('change', function (e) {
             if (e.target && e.target.name === 'ritemmarketcostusd') upd(e.target);
-        }, true);
-
+		}, true);
+		
         // --------------------------------------------------------
         // Первичный расчёт после полной загрузки страницы.
         // Нужен для случая, когда поле уже заполнено до срабатывания
@@ -403,9 +403,9 @@
         window.addEventListener('load', function () {
             var el = document.querySelector('input[name="ritemmarketcostusd"]');
             if (el) upd(el);
-        });
-
-    })();
+		});
+		
+	})();
 </script>
 
 
@@ -416,141 +416,147 @@
 	</div>
 </div>
 <!-- ENDIF -->
+
+<!-- IF {PHP|cot_plugin_active('parsedown')} -->
+<script src="{PHP.cfg.modules_dir}/market/js/market.add.parser.js"></script>
+<!-- ENDIF -->
+
+
 <!-- END: MAIN -->
 
 
 <!-- пока оставляю как альтернатива для конвертора валюты -->
 <script>
-// ============================================================
-// Пересчёт цены: международная валюта → базовая валюта.
-// Работает на странице добавления товара (market&m=add).
-// Логика идентична той, что в market.edit.tpl.
-// ============================================================
-
-// ------------------------------------------------------------
-// Блок 1. Реакция на событие 'input' (ввод с клавиатуры).
-// Делегирование на document — ловит событие даже если поле
-// появилось в DOM позже (или до) парсинга этого скрипта.
-// Третий параметр true — фаза захвата (capture), чтобы
-// событие долетело до document до остановки другими обработчиками.
-// ------------------------------------------------------------
-document.addEventListener('input', function (e) {
-
-    // Фильтр: обрабатываем только поле с name="ritemmarketcostusd".
-    // Все остальные события input игнорируем.
-    // Поле рендерится макросом {MARKETADD_FORM_COST_USD}.
-    if (!e.target || e.target.name !== 'ritemmarketcostusd') return;
-
-    // Находим <strong>, куда пишем пересчитанное значение.
-    // id="result_rate_value_to_fieldmrkt_costdflt" задан в разметке выше.
-    var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
-
-    // Если элемента нет на странице — выходим без ошибок.
-    if (!span) return;
-
-    // Курс: сколько единиц БАЗОВОЙ валюты в 1 единице МЕЖДУНАРОДНОЙ.
-    // Значение берётся из настроек модуля:
-    // cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd.
-    // PHP подставляет значение на этапе рендера шаблона.
-    // "|| 1" — страховка: если значение пустое или не число,
-    // parseFloat вернёт NaN, а "|| 1" заменит его на 1.
-    var rate = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
-
-    // Читаем значение из поля ввода.
-    // Пустая строка или не число → 0.
-    var v = parseFloat(e.target.value) || 0;
-
-    // Умножаем международную сумму на курс → базовая сумма.
-    // toFixed(2) — округление до 2 знаков после запятой.
-    // Записываем результат в <strong>.
-    span.textContent = (v * rate).toFixed(2);
-
-}, true);
-
-// ------------------------------------------------------------
-// Блок 2. Реакция на событие 'change' (потеря фокуса, стрелки,
-// автозаполнение, вставка из буфера). Аналогичен блоку 1.
-// ------------------------------------------------------------
-document.addEventListener('change', function (e) {
-
-    // Тот же фильтр по name поля.
-    if (!e.target || e.target.name !== 'ritemmarketcostusd') return;
-
-    // Тот же элемент вывода.
-    var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
-    if (!span) return;
-
-    // Тот же курс из конфига модуля.
-    var rate = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
-
-    // Тот же пересчёт.
-    var v = parseFloat(e.target.value) || 0;
-    span.textContent = (v * rate).toFixed(2);
-
-}, true);
-
-// ------------------------------------------------------------
-// Блок 3. Первичный расчёт при полной загрузке страницы.
-// Нужен, если поле уже заполнено (например, при возврате
-// на форму после ошибки валидации). Событие 'input'/'change'
-// в этом случае не сработает — значение уже в поле.
-// ------------------------------------------------------------
-window.addEventListener('load', function () {
-
-    // Поле ввода цены в международной валюте.
-    var el = document.querySelector('input[name="ritemmarketcostusd"]');
-
-    // Элемент вывода пересчитанной суммы.
-    var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
-
-    // Если хотя бы одного элемента нет — выходим.
-    if (!el || !span) return;
-
-    // Курс из конфига.
-    var rate = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
-
-    // Читаем текущее значение поля и пересчитываем.
-    var v = parseFloat(el.value) || 0;
-    span.textContent = (v * rate).toFixed(2);
-
-});
+	// ============================================================
+	// Пересчёт цены: международная валюта → базовая валюта.
+	// Работает на странице добавления товара (market&m=add).
+	// Логика идентична той, что в market.edit.tpl.
+	// ============================================================
+	
+	// ------------------------------------------------------------
+	// Блок 1. Реакция на событие 'input' (ввод с клавиатуры).
+	// Делегирование на document — ловит событие даже если поле
+	// появилось в DOM позже (или до) парсинга этого скрипта.
+	// Третий параметр true — фаза захвата (capture), чтобы
+	// событие долетело до document до остановки другими обработчиками.
+	// ------------------------------------------------------------
+	document.addEventListener('input', function (e) {
+		
+		// Фильтр: обрабатываем только поле с name="ritemmarketcostusd".
+		// Все остальные события input игнорируем.
+		// Поле рендерится макросом {MARKETADD_FORM_COST_USD}.
+		if (!e.target || e.target.name !== 'ritemmarketcostusd') return;
+		
+		// Находим <strong>, куда пишем пересчитанное значение.
+		// id="result_rate_value_to_fieldmrkt_costdflt" задан в разметке выше.
+		var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
+		
+		// Если элемента нет на странице — выходим без ошибок.
+		if (!span) return;
+		
+		// Курс: сколько единиц БАЗОВОЙ валюты в 1 единице МЕЖДУНАРОДНОЙ.
+		// Значение берётся из настроек модуля:
+		// cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd.
+		// PHP подставляет значение на этапе рендера шаблона.
+		// "|| 1" — страховка: если значение пустое или не число,
+		// parseFloat вернёт NaN, а "|| 1" заменит его на 1.
+		var rate = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
+		
+		// Читаем значение из поля ввода.
+		// Пустая строка или не число → 0.
+		var v = parseFloat(e.target.value) || 0;
+		
+		// Умножаем международную сумму на курс → базовая сумма.
+		// toFixed(2) — округление до 2 знаков после запятой.
+		// Записываем результат в <strong>.
+		span.textContent = (v * rate).toFixed(2);
+		
+	}, true);
+	
+	// ------------------------------------------------------------
+	// Блок 2. Реакция на событие 'change' (потеря фокуса, стрелки,
+	// автозаполнение, вставка из буфера). Аналогичен блоку 1.
+	// ------------------------------------------------------------
+	document.addEventListener('change', function (e) {
+		
+		// Тот же фильтр по name поля.
+		if (!e.target || e.target.name !== 'ritemmarketcostusd') return;
+		
+		// Тот же элемент вывода.
+		var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
+		if (!span) return;
+		
+		// Тот же курс из конфига модуля.
+		var rate = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
+		
+		// Тот же пересчёт.
+		var v = parseFloat(e.target.value) || 0;
+		span.textContent = (v * rate).toFixed(2);
+		
+	}, true);
+	
+	// ------------------------------------------------------------
+	// Блок 3. Первичный расчёт при полной загрузке страницы.
+	// Нужен, если поле уже заполнено (например, при возврате
+	// на форму после ошибки валидации). Событие 'input'/'change'
+	// в этом случае не сработает — значение уже в поле.
+	// ------------------------------------------------------------
+	window.addEventListener('load', function () {
+		
+		// Поле ввода цены в международной валюте.
+		var el = document.querySelector('input[name="ritemmarketcostusd"]');
+		
+		// Элемент вывода пересчитанной суммы.
+		var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
+		
+		// Если хотя бы одного элемента нет — выходим.
+		if (!el || !span) return;
+		
+		// Курс из конфига.
+		var rate = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
+		
+		// Читаем текущее значение поля и пересчитываем.
+		var v = parseFloat(el.value) || 0;
+		span.textContent = (v * rate).toFixed(2);
+		
+	});
 </script>
 <script>
-(function () {
-    // Курс: сколько единиц БАЗОВОЙ валюты в 1 единице МЕЖДУНАРОДНОЙ.
-    // Источник: cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd.
-    // Если значение пустое/невалидное — parseFloat вернёт NaN, fallback "|| 1".
-    var RATE = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
-
-    // Пересчёт: берёт число из input, умножает на RATE,
-    // округляет до 2 знаков и записывает в <strong id="result_rate_value_to_fieldmrkt_costdflt">.
-    function upd(el) {
-        // Элемент вывода пересчитанной суммы в базовой валюте
-        var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
-        // Если span или поле не найдены — выходим
-        if (!span || !el) return;
-        // Значение поля; пусто/не число → 0
-        var v = parseFloat(el.value) || 0;
-        // Международная сумма × курс → базовая сумма, 2 знака после запятой
-        span.textContent = (v * RATE).toFixed(2);
-    }
-
-    // Делегирование: ловим input на уровне document (фаза захвата),
-    // фильтруем по name="ritemmarketcostusd" — поле международной валюты
-    document.addEventListener('input', function (e) {
-        if (e.target && e.target.name === 'ritemmarketcostusd') upd(e.target);
-    }, true);
-
-    // То же для change (потеря фокуса, стрелки, автозаполнение)
-    document.addEventListener('change', function (e) {
-        if (e.target && e.target.name === 'ritemmarketcostusd') upd(e.target);
-    }, true);
-
-    // Первичный расчёт после полной загрузки страницы —
-    // чтобы показать актуальную сумму для уже заполненного поля
-    window.addEventListener('load', function () {
-        var el = document.querySelector('input[name="ritemmarketcostusd"]');
-        if (el) upd(el);
-    });
-})();
+	(function () {
+		// Курс: сколько единиц БАЗОВОЙ валюты в 1 единице МЕЖДУНАРОДНОЙ.
+		// Источник: cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd.
+		// Если значение пустое/невалидное — parseFloat вернёт NaN, fallback "|| 1".
+		var RATE = parseFloat('{PHP.cfg.market.market_rate_value_fieldmrkt_costdflt_to_cost_usd}') || 1;
+		
+		// Пересчёт: берёт число из input, умножает на RATE,
+		// округляет до 2 знаков и записывает в <strong id="result_rate_value_to_fieldmrkt_costdflt">.
+		function upd(el) {
+			// Элемент вывода пересчитанной суммы в базовой валюте
+			var span = document.getElementById('result_rate_value_to_fieldmrkt_costdflt');
+			// Если span или поле не найдены — выходим
+			if (!span || !el) return;
+			// Значение поля; пусто/не число → 0
+			var v = parseFloat(el.value) || 0;
+			// Международная сумма × курс → базовая сумма, 2 знака после запятой
+			span.textContent = (v * RATE).toFixed(2);
+		}
+		
+		// Делегирование: ловим input на уровне document (фаза захвата),
+		// фильтруем по name="ritemmarketcostusd" — поле международной валюты
+		document.addEventListener('input', function (e) {
+			if (e.target && e.target.name === 'ritemmarketcostusd') upd(e.target);
+		}, true);
+		
+		// То же для change (потеря фокуса, стрелки, автозаполнение)
+		document.addEventListener('change', function (e) {
+			if (e.target && e.target.name === 'ritemmarketcostusd') upd(e.target);
+		}, true);
+		
+		// Первичный расчёт после полной загрузки страницы —
+		// чтобы показать актуальную сумму для уже заполненного поля
+		window.addEventListener('load', function () {
+			var el = document.querySelector('input[name="ritemmarketcostusd"]');
+			if (el) upd(el);
+		});
+	})();
 </script>
